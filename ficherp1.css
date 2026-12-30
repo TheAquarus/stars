@@ -3,54 +3,70 @@
    ========================================= */
 
 /* =========================================
-   PARAMÈTRES ET PALETTE AUTOMATIQUE
+   ÉTATS DE SANTÉ ET COULEURS
    ========================================= */
 
-.re-rp-w,
-.re-rp-fine,
-.re-rp-caution1,
-.re-rp-caution2,
-.re-rp-danger,
-.re-rp-dead {
+.re-rp-w {
     --re-couleur: #22c55e;
-    --re-rythme: 2.4s;
     --re-statut: "FINE";
-    --re-trace: path("M0 12 H30 L38 12 L43 3 L49 21 L55 1 L61 18 L67 12 H98 L105 12 L110 4 L116 20 L122 2 L128 17 L134 12 H140");
+    --re-rythme: 2.4s;
+}
 
-    /* Fond général */
+.re-rp-w.re-rp-fine {
+    --re-couleur: #22c55e;
+    --re-statut: "FINE";
+    --re-rythme: 2.4s;
+}
 
+.re-rp-w.re-rp-caution1 {
+    --re-couleur: #eab308;
+    --re-statut: "CAUTION";
+    --re-rythme: 1.6s;
+}
+
+.re-rp-w.re-rp-caution2 {
+    --re-couleur: #f97316;
+    --re-statut: "CAUTION";
+    --re-rythme: 2.1s;
+}
+
+.re-rp-w.re-rp-danger {
+    --re-couleur: #ef4444;
+    --re-statut: "DANGER";
+    --re-rythme: 4.5s;
+}
+
+.re-rp-w.re-rp-dead {
+    --re-couleur: #777777;
+    --re-statut: "DEAD";
+    --re-rythme: 0s;
+}
+
+/* =========================================
+   PALETTE AUTOMATIQUE
+   ========================================= */
+
+.re-rp-w {
     --re-fond: color-mix(in srgb, var(--re-couleur) 3%, #060606);
     --re-texte-base: color-mix(in srgb, var(--re-couleur) 6%, #dddddd);
-
-    /* Header */
 
     --re-header-haut: color-mix(in srgb, var(--re-couleur) 6%, #111111);
     --re-header-bas: color-mix(in srgb, var(--re-couleur) 3%, #080808);
     --re-header-bordure: color-mix(in srgb, var(--re-couleur) 12%, #222222);
     --re-header-texte: color-mix(in srgb, var(--re-couleur) 12%, #808080);
 
-    /* Voyant REC */
-
     --re-rec: #ef4444;
-
-    /* Localisation */
 
     --re-loc-texte: color-mix(in srgb, var(--re-couleur) 10%, #aaaaaa);
     --re-loc-bordure: color-mix(in srgb, var(--re-couleur) 15%, #333333);
-
-    /* Avatar */
 
     --re-avatar-fond: color-mix(in srgb, var(--re-couleur) 3%, #030303);
     --re-avatar-bordure: var(--re-couleur);
     --re-avatar-lueur: color-mix(in srgb, var(--re-couleur) 25%, transparent);
 
-    /* Personnages */
-
     --re-nom: #f1f5f9;
     --re-feat: color-mix(in srgb, var(--re-couleur) 10%, #999999);
     --re-partenaire: var(--re-couleur);
-
-    /* Cardiogramme */
 
     --re-ecg-fond: color-mix(in srgb, var(--re-couleur) 3%, #030303);
     --re-ecg-bordure: color-mix(in srgb, var(--re-couleur) 15%, #222222);
@@ -58,19 +74,13 @@
     --re-ecg-ligne: var(--re-couleur);
     --re-ecg-lueur: color-mix(in srgb, var(--re-couleur) 20%, transparent);
 
-    /* Titre du RP */
-
     --re-titre-fond: color-mix(in srgb, var(--re-couleur) 4%, #0c0c0c);
     --re-titre-bordure: color-mix(in srgb, var(--re-couleur) 10%, #1e1e1e);
     --re-titre-texte: color-mix(in srgb, var(--re-couleur) 55%, #ffffff);
 
-    /* Texte du RP */
-
     --re-rp-texte: color-mix(in srgb, var(--re-couleur) 5%, #dddddd);
     --re-rp-gras: color-mix(in srgb, var(--re-couleur) 55%, #ffffff);
     --re-rp-italique: color-mix(in srgb, var(--re-couleur) 35%, #ffffff);
-
-    /* Notes HRP */
 
     --re-hrp-fond: color-mix(in srgb, var(--re-couleur) 4%, #0c0c0c);
     --re-hrp-bordure: color-mix(in srgb, var(--re-couleur) 10%, #222222);
@@ -80,75 +90,18 @@
     --re-hrp-separation: color-mix(in srgb, var(--re-couleur) 10%, #1c1c1c);
     --re-hrp-texte: color-mix(in srgb, var(--re-couleur) 10%, #aaaaaa);
 
-    /* Footer */
-
     --re-footer-fond: color-mix(in srgb, var(--re-couleur) 3%, #0a0a0a);
     --re-footer-bordure: color-mix(in srgb, var(--re-couleur) 12%, #222222);
     --re-footer-texte: color-mix(in srgb, var(--re-couleur) 12%, #555555);
     --re-credit: var(--re-couleur);
 
-    /* Vis décoratives */
-
     --re-vis-fond: color-mix(in srgb, var(--re-couleur) 8%, #1e1e1e);
     --re-vis-bordure: color-mix(in srgb, var(--re-couleur) 12%, #484848);
-
-    /* Effets visuels */
 
     --re-crt: rgba(0,0,0,.25);
     --re-ombre-externe: rgba(0,0,0,.92);
     --re-ombre-interne: rgba(0,0,0,.95);
 }
-
-
-/* =========================================
-   ÉTATS DE SANTÉ
-   ========================================= */
-
-/* FINE — Bonne santé */
-
-.re-rp-fine {
-    --re-couleur: #22c55e;
-    --re-statut: "FINE";
-    --re-rythme: 2.4s;
-    --re-trace: path("M0 12 H30 L38 12 L43 3 L49 21 L55 1 L61 18 L67 12 H98 L105 12 L110 4 L116 20 L122 2 L128 17 L134 12 H140");
-}
-
-/* CAUTION 1 — Blessures légères */
-
-.re-rp-caution1 {
-    --re-couleur: #eab308;
-    --re-statut: "CAUTION";
-    --re-rythme: 1.6s;
-    --re-trace: path("M0 12 H8 L12 4 L16 20 L20 1 L24 18 L28 12 H40 L44 4 L48 20 L52 1 L56 18 L60 12 H72 L76 4 L80 20 L84 1 L88 18 L92 12 H104 L108 4 L112 20 L116 1 L120 18 L124 12 H140");
-}
-
-/* CAUTION 2 — Blessures importantes */
-
-.re-rp-caution2 {
-    --re-couleur: #f97316;
-    --re-statut: "CAUTION";
-    --re-rythme: 2.1s;
-    --re-trace: path("M0 12 H12 L17 3 L22 21 L27 5 L32 18 L37 12 H65 L70 8 L75 17 L80 5 L85 19 L90 12 H98 L103 3 L108 21 L113 1 L118 18 L123 12 H140");
-}
-
-/* DANGER — État critique */
-
-.re-rp-danger {
-    --re-couleur: #ef4444;
-    --re-statut: "DANGER";
-    --re-rythme: 4.5s;
-    --re-trace: path("M0 12 H35 L40 10 L45 15 L50 7 L55 17 L60 12 H108 L113 10 L118 15 L123 8 L128 16 L133 12 H140");
-}
-
-/* DEAD — Décès */
-
-.re-rp-dead {
-    --re-couleur: #777777;
-    --re-statut: "DEAD";
-    --re-rythme: 0s;
-    --re-trace: path("M0 12 H140");
-}
-
 
 /* =========================================
    ANIMATIONS
@@ -184,13 +137,15 @@
     }
 }
 
-
 /* =========================================
-   STRUCTURE PRINCIPALE
+   CONTENEUR PRINCIPAL
    ========================================= */
 
-:is(.re-rp-w, .re-rp-fine, .re-rp-caution1, .re-rp-caution2, .re-rp-danger, .re-rp-dead) {
+.re-rp-w {
+    position: relative !important;
+    isolation: isolate;
     width: 520px;
+    max-width: 100%;
     margin: 36px auto;
     font-family: 'Courier New', Courier, monospace;
     background: var(--re-fond);
@@ -199,35 +154,16 @@
     box-shadow:
         0 24px 65px var(--re-ombre-externe),
         inset 0 0 80px var(--re-ombre-interne);
-    position: relative !important;
     overflow: hidden;
     line-height: normal;
 }
 
-
 /* =========================================
-   COMPATIBILITÉ FORUMACTIF
+   STRIES CRT
    ========================================= */
 
-:is(.re-rp-w, .re-rp-fine, .re-rp-caution1, .re-rp-caution2, .re-rp-danger, .re-rp-dead)::before,
-:is(.re-rp-w, .re-rp-fine, .re-rp-caution1, .re-rp-caution2, .re-rp-danger, .re-rp-dead)::after,
-.re-rp-rec::before,
-.re-rp-loc::before,
-.re-rp-ft::before,
-.re-rp-ecgl::before,
-.re-rp-qt::before,
-.re-rp-hrp summary::after {
-    content: none !important;
-    display: none !important;
-}
-
-
-/* =========================================
-   EFFET CRT
-   ========================================= */
-
-.re-rp-crt {
-    position: absolute;
+.re-rp-w .re-rp-crt {
+    position: absolute !important;
     inset: 0;
     background: repeating-linear-gradient(
         0deg,
@@ -240,37 +176,34 @@
     z-index: 30;
 }
 
-
 /* =========================================
-   VIS DÉCORATIVES
+   QUATRE VIS DÉCORATIVES
    ========================================= */
 
-.re-rp-scr {
+.re-rp-w .re-rp-scr {
     position: absolute !important;
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
     width: 7px !important;
     height: 7px !important;
+    box-sizing: content-box;
     border-radius: 50% !important;
-    background: var(--re-vis-fond, #1e2623) !important;
-    border: 1px solid var(--re-vis-bordure, #485751) !important;
+    background: var(--re-vis-fond);
+    border: 1px solid var(--re-vis-bordure);
     pointer-events: none;
     z-index: 40 !important;
-    margin: 0 !important;
-    padding: 0 !important;
 }
 
-
 /* =========================================
-   HEADER
+   EN-TÊTE
    ========================================= */
 
 .re-rp-hd {
     background: linear-gradient(
         180deg,
-        var(--re-header-haut),
-        var(--re-header-bas)
+        var(--re-header-haut) 0%,
+        var(--re-header-bas) 100%
     );
     padding: 16px 24px;
     border-bottom: 2px solid var(--re-header-bordure);
@@ -313,11 +246,6 @@
     font-size: 7.5px;
 }
 
-
-/* =========================================
-   IDENTITÉ DU PERSONNAGE
-   ========================================= */
-
 .re-rp-row {
     display: flex;
     justify-content: space-between;
@@ -330,6 +258,10 @@
     align-items: center;
     gap: 12px;
 }
+
+/* =========================================
+   AVATAR
+   ========================================= */
 
 .re-rp-av {
     width: 56px;
@@ -351,6 +283,10 @@
     display: block;
 }
 
+/* =========================================
+   NOM ET PARTENAIRE
+   ========================================= */
+
 .re-rp-nm {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 18px;
@@ -367,11 +303,11 @@
     margin-top: 3px;
 }
 
-.re-rp-ft span {
+.re-rp-ft span,
+.re-rp-ft a {
     color: var(--re-partenaire) !important;
     font-weight: bold;
 }
-
 
 /* =========================================
    CARDIOGRAMME
@@ -396,59 +332,63 @@
     margin-bottom: 2px;
 }
 
-/* Affichage automatique du statut */
-
-.re-rp-ecgl .re-rp-status {
-    display: inline-block !important;
-    color: var(--re-ecg-texte) !important;
-    font-weight: bold;
-    font-size: 0 !important;
-}
-
-.re-rp-ecgl .re-rp-status::after {
-    content: var(--re-statut) !important;
+.re-rp-status::after {
+    content: var(--re-statut, "FINE") !important;
     display: inline !important;
-    font-size: 7.5px !important;
-    font-weight: bold;
-    letter-spacing: 1px;
-    color: var(--re-ecg-texte) !important;
+    color: var(--re-ecg-texte);
 }
-
-/* Dimensions du SVG */
 
 .re-rp-ecg svg {
+    display: block;
     width: 100%;
     height: 18px;
-    display: block !important;
-    overflow: hidden;
+    overflow: visible;
 }
 
-/* Tracé du cardiogramme */
-
-.re-rp-ecg .re-rp-ekg {
+.re-rp-w .re-rp-ekg {
     display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    fill: none !important;
+    fill: none;
     stroke: var(--re-ecg-ligne) !important;
     stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
     stroke-dasharray: 340;
     stroke-dashoffset: 0;
-    d: var(--re-trace);
-    animation: re-ekg var(--re-rythme) linear infinite !important;
+    animation: re-ekg var(--re-rythme) linear infinite;
     filter: drop-shadow(0 0 4px var(--re-ecg-ligne));
 }
 
-/* Arrêt cardiaque */
+/* FINE — Rythme normal */
 
-.re-rp-dead .re-rp-ecg .re-rp-ekg {
-    animation: none !important;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
+.re-rp-w .re-rp-ekg,
+.re-rp-w.re-rp-fine .re-rp-ekg {
+    d: path("M0 12 H30 L38 12 L43 3 L49 21 L55 1 L61 18 L67 12 H98 L105 12 L110 4 L116 20 L122 2 L128 17 L134 12 H140");
 }
 
+/* CAUTION 1 — Rythme accéléré */
+
+.re-rp-w.re-rp-caution1 .re-rp-ekg {
+    d: path("M0 12 H8 L12 4 L16 20 L20 1 L24 18 L28 12 H40 L44 4 L48 20 L52 1 L56 18 L60 12 H72 L76 4 L80 20 L84 1 L88 18 L92 12 H104 L108 4 L112 20 L116 1 L120 18 L124 12 H140");
+}
+
+/* CAUTION 2 — Rythme irrégulier */
+
+.re-rp-w.re-rp-caution2 .re-rp-ekg {
+    d: path("M0 12 H12 L17 3 L22 21 L27 5 L32 18 L37 12 H65 L70 8 L75 17 L80 5 L85 19 L90 12 H98 L103 3 L108 21 L113 1 L118 18 L123 12 H140");
+}
+
+/* DANGER — Rythme faible */
+
+.re-rp-w.re-rp-danger .re-rp-ekg {
+    d: path("M0 12 H35 L40 10 L45 15 L50 7 L55 17 L60 12 H108 L113 10 L118 15 L123 8 L128 16 L133 12 H140");
+}
+
+/* DEAD — Ligne plate */
+
+.re-rp-w.re-rp-dead .re-rp-ekg {
+    d: path("M0 12 H140");
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+}
 
 /* =========================================
    TITRE DU RP
@@ -465,7 +405,6 @@
     color: var(--re-titre-texte);
     text-align: center;
 }
-
 
 /* =========================================
    TEXTE DU RP
@@ -491,7 +430,6 @@
 .re-rp-txt i {
     color: var(--re-rp-italique);
 }
-
 
 /* =========================================
    NOTES HRP
@@ -527,6 +465,10 @@
     display: none;
 }
 
+.re-rp-hrp summary::marker {
+    content: "";
+}
+
 .re-rp-hrp summary:hover {
     color: var(--re-hrp-survol-texte);
     background: var(--re-hrp-survol-fond);
@@ -541,9 +483,8 @@
     color: var(--re-hrp-texte);
 }
 
-
 /* =========================================
-   FOOTER
+   PIED DE FICHE
    ========================================= */
 
 .re-rp-ftbar {
@@ -558,7 +499,7 @@
     color: var(--re-footer-texte);
 }
 
-.re-rp-ftbar .re-rp-credit {
+.re-rp-w .re-rp-ftbar .re-rp-credit {
     color: var(--re-credit) !important;
     font-weight: bold !important;
 }
