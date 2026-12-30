@@ -1,0 +1,86 @@
+/* =========================================
+   CORRECTIFS DE COMPATIBILITÉ FORUMACTIF
+   ========================================= */
+
+/* Désactivation des anciens pseudo-éléments */
+
+.re-rp-w::before,
+.re-rp-w::after,
+.re-rp-rec::before,
+.re-rp-loc::before,
+.re-rp-ft::before,
+.re-rp-ecgl::before,
+.re-rp-qt::before,
+.re-rp-hrp summary::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Stries de l'écran CRT */
+
+.re-rp-crt {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        var(--re-crt, rgba(0,0,0,.25)) 0px,
+        var(--re-crt, rgba(0,0,0,.25)) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* Petites vis décoratives */
+
+.re-rp-scr {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--re-vis-fond, #1e2623);
+    border: 1px solid var(--re-vis-bordure, #485751);
+    pointer-events: none;
+    z-index: 25;
+}
+
+.re-rp-scr-tl {
+    top: 7px;
+    left: 7px;
+}
+
+.re-rp-scr-tr {
+    top: 7px;
+    right: 7px;
+}
+
+.re-rp-scr-bl {
+    bottom: 7px;
+    left: 7px;
+}
+
+.re-rp-scr-br {
+    bottom: 7px;
+    right: 7px;
+}
+
+/* Voyant REC clignotant */
+
+.re-rp-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--re-rec, #ef4444);
+    box-shadow: 0 0 8px var(--re-rec, #ef4444);
+    animation: re-blink 1.4s infinite;
+}
+
+/* Crédit */
+
+.re-rp-ftbar .re-rp-credit {
+    color: var(--re-credit, #22c55e) !important;
+    font-weight: bold;
+}
