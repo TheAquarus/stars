@@ -294,41 +294,16 @@
     overflow: hidden;
 }
 
-/* Apparence commune à tous les tracés */
+/* Apparence et animation du cardiogramme */
 
 .re-rp-ecg svg polyline {
+    display: block !important;
     fill: none !important;
-    stroke: var(--re-ecg-ligne) !important;
+    stroke: var(--re-ecg-ligne, #22c55e) !important;
     stroke-width: 2;
     stroke-dasharray: 340;
-    filter: drop-shadow(0 0 4px var(--re-ecg-ligne));
-    animation: re-ekg var(--re-rythme) linear infinite;
-    display: none !important;
-}
-
-/* Affichage exclusif du tracé sélectionné */
-
-.re-rp-ecg svg .re-ekg-fine {
-    display: var(--re-fine) !important;
-}
-
-.re-rp-ecg svg .re-ekg-caution {
-    display: var(--re-caution) !important;
-}
-
-.re-rp-ecg svg .re-ekg-warning {
-    display: var(--re-warning) !important;
-}
-
-.re-rp-ecg svg .re-ekg-danger {
-    display: var(--re-danger) !important;
-}
-
-.re-rp-ecg svg .re-ekg-dead {
-    display: var(--re-dead) !important;
-    animation: none !important;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 4px var(--re-ecg-ligne, #22c55e));
+    animation: var(--re-animation, re-ekg 2.4s linear infinite);
 }
 
 /* =========================================
