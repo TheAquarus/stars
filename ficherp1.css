@@ -296,14 +296,39 @@
 
 /* Apparence et animation du cardiogramme */
 
-.re-rp-ecg svg polyline {
+.re-rp-w .re-rp-ekg {
     display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     fill: none !important;
     stroke: var(--re-ecg-ligne, #22c55e) !important;
     stroke-width: 2;
     stroke-dasharray: 340;
+    stroke-dashoffset: 0;
+    animation: re-ekg var(--re-rythme, 2.4s) linear infinite;
     filter: drop-shadow(0 0 4px var(--re-ecg-ligne, #22c55e));
-    animation: var(--re-animation, re-ekg 2.4s linear infinite);
+}
+
+.re-rp-w[data-status="fine"] {
+    --re-rythme: 2.4s;
+}
+
+.re-rp-w[data-status="caution"] {
+    --re-rythme: 1.6s;
+}
+
+.re-rp-w[data-status="warning"] {
+    --re-rythme: 2.1s;
+}
+
+.re-rp-w[data-status="danger"] {
+    --re-rythme: 4.5s;
+}
+
+.re-rp-w[data-status="dead"] .re-rp-ekg {
+    animation: none !important;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
 }
 
 /* =========================================
