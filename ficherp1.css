@@ -251,38 +251,10 @@
     border-radius: 50% !important;
     background: var(--re-vis-fond, #1e2623) !important;
     border: 1px solid var(--re-vis-bordure, #485751) !important;
-    pointer-events: none !important;
+    pointer-events: none;
     z-index: 40 !important;
     margin: 0 !important;
     padding: 0 !important;
-}
-
-.re-rp-w .re-rp-scr-tl {
-    top: 7px !important;
-    left: 7px !important;
-    right: auto !important;
-    bottom: auto !important;
-}
-
-.re-rp-w .re-rp-scr-tr {
-    top: 7px !important;
-    right: 7px !important;
-    left: auto !important;
-    bottom: auto !important;
-}
-
-.re-rp-w .re-rp-scr-bl {
-    bottom: 7px !important;
-    left: 7px !important;
-    top: auto !important;
-    right: auto !important;
-}
-
-.re-rp-w .re-rp-scr-br {
-    bottom: 7px !important;
-    right: 7px !important;
-    top: auto !important;
-    left: auto !important;
 }
 
 
