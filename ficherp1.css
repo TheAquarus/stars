@@ -84,3 +84,65 @@
     color: var(--re-credit, #22c55e) !important;
     font-weight: bold;
 }
+/* =========================================
+   GÉNÉRATION AUTOMATIQUE DES COULEURS
+   ========================================= */
+
+.re-rp-w {
+    --re-couleur: #22c55e;
+
+    --re-fond: color-mix(in srgb, var(--re-couleur) 3%, #060606);
+    --re-texte-base: color-mix(in srgb, var(--re-couleur) 6%, #dddddd);
+
+    --re-header-haut: color-mix(in srgb, var(--re-couleur) 6%, #111111);
+    --re-header-bas: color-mix(in srgb, var(--re-couleur) 3%, #080808);
+    --re-header-bordure: color-mix(in srgb, var(--re-couleur) 12%, #222222);
+    --re-header-texte: color-mix(in srgb, var(--re-couleur) 12%, #808080);
+
+    --re-rec: #ef4444;
+
+    --re-loc-texte: color-mix(in srgb, var(--re-couleur) 10%, #aaaaaa);
+    --re-loc-bordure: color-mix(in srgb, var(--re-couleur) 15%, #333333);
+
+    --re-avatar-fond: color-mix(in srgb, var(--re-couleur) 3%, #030303);
+    --re-avatar-bordure: var(--re-couleur);
+    --re-avatar-lueur: color-mix(in srgb, var(--re-couleur) 25%, transparent);
+
+    --re-nom: #f1f5f9;
+    --re-feat: color-mix(in srgb, var(--re-couleur) 10%, #999999);
+    --re-partenaire: var(--re-couleur);
+
+    --re-ecg-fond: color-mix(in srgb, var(--re-couleur) 3%, #030303);
+    --re-ecg-bordure: color-mix(in srgb, var(--re-couleur) 15%, #222222);
+    --re-ecg-texte: var(--re-couleur);
+    --re-ecg-ligne: var(--re-couleur);
+    --re-ecg-lueur: color-mix(in srgb, var(--re-couleur) 20%, transparent);
+
+    --re-titre-fond: color-mix(in srgb, var(--re-couleur) 4%, #0c0c0c);
+    --re-titre-bordure: color-mix(in srgb, var(--re-couleur) 10%, #1e1e1e);
+    --re-titre-texte: color-mix(in srgb, var(--re-couleur) 55%, #ffffff);
+
+    --re-rp-texte: color-mix(in srgb, var(--re-couleur) 5%, #dddddd);
+    --re-rp-gras: color-mix(in srgb, var(--re-couleur) 55%, #ffffff);
+    --re-rp-italique: color-mix(in srgb, var(--re-couleur) 35%, #ffffff);
+
+    --re-hrp-fond: color-mix(in srgb, var(--re-couleur) 4%, #0c0c0c);
+    --re-hrp-bordure: color-mix(in srgb, var(--re-couleur) 10%, #222222);
+    --re-hrp-titre: color-mix(in srgb, var(--re-couleur) 12%, #808080);
+    --re-hrp-survol-fond: color-mix(in srgb, var(--re-couleur) 6%, #111111);
+    --re-hrp-survol-texte: #ffffff;
+    --re-hrp-separation: color-mix(in srgb, var(--re-couleur) 10%, #1c1c1c);
+    --re-hrp-texte: color-mix(in srgb, var(--re-couleur) 10%, #aaaaaa);
+
+    --re-footer-fond: color-mix(in srgb, var(--re-couleur) 3%, #0a0a0a);
+    --re-footer-bordure: color-mix(in srgb, var(--re-couleur) 12%, #222222);
+    --re-footer-texte: color-mix(in srgb, var(--re-couleur) 12%, #555555);
+    --re-credit: var(--re-couleur);
+
+    --re-vis-fond: color-mix(in srgb, var(--re-couleur) 8%, #1e1e1e);
+    --re-vis-bordure: color-mix(in srgb, var(--re-couleur) 12%, #484848);
+
+    --re-crt: rgba(0,0,0,.25);
+    --re-ombre-externe: rgba(0,0,0,.92);
+    --re-ombre-interne: rgba(0,0,0,.95);
+}
