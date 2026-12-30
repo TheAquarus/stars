@@ -146,3 +146,75 @@
     --re-ombre-externe: rgba(0,0,0,.92);
     --re-ombre-interne: rgba(0,0,0,.95);
 }
+/* =========================================
+   CARDIOGRAMME — ÉTATS DE SANTÉ
+   ========================================= */
+
+.re-rp-ekg {
+    display: none;
+    stroke-dasharray: 340;
+}
+
+/* FINE — Bonne santé */
+
+.re-rp-w[data-status="fine"] .re-ekg-fine,
+.re-rp-w:not([data-status]) .re-ekg-fine {
+    display: block;
+    animation: re-ekg 2.4s linear infinite;
+}
+
+/* CAUTION — Blessures légères */
+
+.re-rp-w[data-status="caution"] .re-ekg-caution {
+    display: block;
+    animation: re-ekg 1.6s linear infinite;
+}
+
+/* CAUTION — Blessures importantes */
+
+.re-rp-w[data-status="warning"] .re-ekg-warning {
+    display: block;
+    animation: re-ekg 2.1s linear infinite;
+}
+
+/* DANGER — État critique */
+
+.re-rp-w[data-status="danger"] .re-ekg-danger {
+    display: block;
+    animation: re-ekg 4.5s linear infinite;
+}
+
+/* DEAD — Décès */
+
+.re-rp-w[data-status="dead"] .re-ekg-dead {
+    display: block;
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+}
+/* =========================================
+   CORRECTIF — VIS DÉCORATIVES
+   ========================================= */
+
+.re-rp-w {
+    position: relative !important;
+}
+
+.re-rp-w .re-rp-scr {
+    position: absolute !important;
+    display: block !important;
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: var(--re-vis-fond);
+    border: 1px solid var(--re-vis-bordure);
+    pointer-events: none;
+    z-index: 40 !important;
+}
+
+/* Couleur du crédit */
+
+.re-rp-w .re-rp-ftbar .re-rp-credit {
+    color: var(--re-credit) !important;
+    font-weight: bold !important;
+}
