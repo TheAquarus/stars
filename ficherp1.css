@@ -503,3 +503,210 @@
     color: var(--re-credit) !important;
     font-weight: bold !important;
 }
+/* =========================================
+   PALETTE DYNAMIQUE — CORRECTION GLOBALE
+   ========================================= */
+
+.re-rp-w {
+    --re-fond: color-mix(in srgb, var(--re-couleur) 5%, #060606);
+    --re-texte-base: color-mix(in srgb, var(--re-couleur) 10%, #dddddd);
+
+    --re-header-haut: color-mix(in srgb, var(--re-couleur) 10%, #111111);
+    --re-header-bas: color-mix(in srgb, var(--re-couleur) 5%, #080808);
+    --re-header-bordure: color-mix(in srgb, var(--re-couleur) 25%, #222222);
+    --re-header-texte: color-mix(in srgb, var(--re-couleur) 40%, #808080);
+
+    --re-rec: var(--re-couleur);
+
+    --re-loc-texte: color-mix(in srgb, var(--re-couleur) 40%, #aaaaaa);
+    --re-loc-bordure: color-mix(in srgb, var(--re-couleur) 30%, #333333);
+
+    --re-avatar-fond: color-mix(in srgb, var(--re-couleur) 5%, #030303);
+    --re-avatar-bordure: var(--re-couleur);
+    --re-avatar-lueur: color-mix(in srgb, var(--re-couleur) 25%, transparent);
+
+    --re-nom: color-mix(in srgb, var(--re-couleur) 15%, #ffffff);
+    --re-feat: color-mix(in srgb, var(--re-couleur) 30%, #999999);
+    --re-partenaire: var(--re-couleur);
+
+    --re-ecg-fond: color-mix(in srgb, var(--re-couleur) 5%, #030303);
+    --re-ecg-bordure: color-mix(in srgb, var(--re-couleur) 30%, #222222);
+    --re-ecg-texte: var(--re-couleur);
+    --re-ecg-ligne: var(--re-couleur);
+    --re-ecg-lueur: color-mix(in srgb, var(--re-couleur) 20%, transparent);
+
+    --re-titre-fond: color-mix(in srgb, var(--re-couleur) 7%, #0c0c0c);
+    --re-titre-bordure: color-mix(in srgb, var(--re-couleur) 20%, #1e1e1e);
+    --re-titre-texte: color-mix(in srgb, var(--re-couleur) 65%, #ffffff);
+
+    --re-rp-texte: color-mix(in srgb, var(--re-couleur) 5%, #dddddd);
+    --re-rp-gras: color-mix(in srgb, var(--re-couleur) 65%, #ffffff);
+    --re-rp-italique: color-mix(in srgb, var(--re-couleur) 45%, #ffffff);
+
+    --re-hrp-fond: color-mix(in srgb, var(--re-couleur) 7%, #0c0c0c);
+    --re-hrp-bordure: color-mix(in srgb, var(--re-couleur) 25%, #222222);
+    --re-hrp-titre: color-mix(in srgb, var(--re-couleur) 40%, #808080);
+    --re-hrp-survol-fond: color-mix(in srgb, var(--re-couleur) 15%, #111111);
+    --re-hrp-survol-texte: color-mix(in srgb, var(--re-couleur) 30%, #ffffff);
+    --re-hrp-separation: color-mix(in srgb, var(--re-couleur) 20%, #1c1c1c);
+    --re-hrp-texte: color-mix(in srgb, var(--re-couleur) 20%, #aaaaaa);
+
+    --re-footer-fond: color-mix(in srgb, var(--re-couleur) 5%, #0a0a0a);
+    --re-footer-bordure: color-mix(in srgb, var(--re-couleur) 25%, #222222);
+    --re-footer-texte: color-mix(in srgb, var(--re-couleur) 35%, #555555);
+    --re-credit: var(--re-couleur);
+
+    --re-vis-fond: color-mix(in srgb, var(--re-couleur) 8%, #1e1e1e);
+    --re-vis-bordure: color-mix(in srgb, var(--re-couleur) 20%, #484848);
+}
+
+/* Conteneur principal */
+
+.re-rp-w {
+    background: var(--re-fond) !important;
+    color: var(--re-texte-base) !important;
+}
+
+/* En-tête */
+
+.re-rp-w .re-rp-hd {
+    background: linear-gradient(
+        180deg,
+        var(--re-header-haut),
+        var(--re-header-bas)
+    ) !important;
+    border-bottom-color: var(--re-header-bordure) !important;
+}
+
+.re-rp-w .re-rp-top {
+    color: var(--re-header-texte) !important;
+}
+
+.re-rp-w .re-rp-rec {
+    color: var(--re-rec) !important;
+}
+
+.re-rp-w .re-rp-dot {
+    background: var(--re-rec) !important;
+    box-shadow: 0 0 8px var(--re-rec) !important;
+}
+
+.re-rp-w .re-rp-loc {
+    color: var(--re-loc-texte) !important;
+    border-color: var(--re-loc-bordure) !important;
+}
+
+/* Avatar */
+
+.re-rp-w .re-rp-av {
+    background: var(--re-avatar-fond) !important;
+    border-color: var(--re-avatar-bordure) !important;
+    box-shadow: 0 0 12px var(--re-avatar-lueur) !important;
+}
+
+/* Nom et partenaire */
+
+.re-rp-w .re-rp-nm {
+    color: var(--re-nom) !important;
+}
+
+.re-rp-w .re-rp-ft {
+    color: var(--re-feat) !important;
+}
+
+.re-rp-w .re-rp-ft span,
+.re-rp-w .re-rp-ft a {
+    color: var(--re-partenaire) !important;
+}
+
+/* Cardiogramme */
+
+.re-rp-w .re-rp-ecg {
+    background: var(--re-ecg-fond) !important;
+    border-color: var(--re-ecg-bordure) !important;
+    box-shadow: inset 0 0 12px var(--re-ecg-lueur) !important;
+}
+
+.re-rp-w .re-rp-ecgl,
+.re-rp-w .re-rp-ecgl span,
+.re-rp-w .re-rp-status::after {
+    color: var(--re-ecg-texte) !important;
+}
+
+.re-rp-w .re-rp-ekg {
+    stroke: var(--re-ecg-ligne) !important;
+    filter: drop-shadow(0 0 4px var(--re-ecg-ligne)) !important;
+}
+
+/* Titre du RP */
+
+.re-rp-w .re-rp-qt {
+    background: var(--re-titre-fond) !important;
+    border-bottom-color: var(--re-titre-bordure) !important;
+    color: var(--re-titre-texte) !important;
+}
+
+/* Texte du RP */
+
+.re-rp-w .re-rp-txt {
+    color: var(--re-rp-texte) !important;
+}
+
+.re-rp-w .re-rp-txt strong,
+.re-rp-w .re-rp-txt b {
+    color: var(--re-rp-gras) !important;
+}
+
+.re-rp-w .re-rp-txt em,
+.re-rp-w .re-rp-txt i {
+    color: var(--re-rp-italique) !important;
+}
+
+/* Notes HRP */
+
+.re-rp-w .re-rp-hrp details {
+    background: var(--re-hrp-fond) !important;
+    border-color: var(--re-hrp-bordure) !important;
+}
+
+.re-rp-w .re-rp-hrp summary,
+.re-rp-w .re-rp-hrp summary span {
+    color: var(--re-hrp-titre) !important;
+}
+
+.re-rp-w .re-rp-hrp summary:hover {
+    background: var(--re-hrp-survol-fond) !important;
+}
+
+.re-rp-w .re-rp-hrp summary:hover,
+.re-rp-w .re-rp-hrp summary:hover span {
+    color: var(--re-hrp-survol-texte) !important;
+}
+
+.re-rp-w .re-rp-hrp-in {
+    color: var(--re-hrp-texte) !important;
+    border-top-color: var(--re-hrp-separation) !important;
+}
+
+/* Pied de fiche */
+
+.re-rp-w .re-rp-ftbar {
+    background: var(--re-footer-fond) !important;
+    border-top-color: var(--re-footer-bordure) !important;
+    color: var(--re-footer-texte) !important;
+}
+
+.re-rp-w .re-rp-ftbar span {
+    color: var(--re-footer-texte) !important;
+}
+
+.re-rp-w .re-rp-ftbar .re-rp-credit {
+    color: var(--re-credit) !important;
+}
+
+/* Quatre vis décoratives */
+
+.re-rp-w .re-rp-scr {
+    background: var(--re-vis-fond) !important;
+    border-color: var(--re-vis-bordure) !important;
+}
