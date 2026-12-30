@@ -1,95 +1,20 @@
 /* =========================================
-   CORRECTIFS DE COMPATIBILITÉ FORUMACTIF
-   ========================================= */
-
-/* Désactivation des anciens pseudo-éléments */
-
-.re-rp-w::before,
-.re-rp-w::after,
-.re-rp-rec::before,
-.re-rp-loc::before,
-.re-rp-ft::before,
-.re-rp-ecgl::before,
-.re-rp-qt::before,
-.re-rp-hrp summary::after {
-    content: none !important;
-    display: none !important;
-}
-
-/* Stries de l'écran CRT */
-
-.re-rp-crt {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(
-        0deg,
-        var(--re-crt, rgba(0,0,0,.25)) 0px,
-        var(--re-crt, rgba(0,0,0,.25)) 1px,
-        transparent 1px,
-        transparent 3px
-    );
-    pointer-events: none;
-    z-index: 30;
-}
-
-/* Petites vis décoratives */
-
-.re-rp-scr {
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--re-vis-fond, #1e2623);
-    border: 1px solid var(--re-vis-bordure, #485751);
-    pointer-events: none;
-    z-index: 25;
-}
-
-.re-rp-scr-tl {
-    top: 7px;
-    left: 7px;
-}
-
-.re-rp-scr-tr {
-    top: 7px;
-    right: 7px;
-}
-
-.re-rp-scr-bl {
-    bottom: 7px;
-    left: 7px;
-}
-
-.re-rp-scr-br {
-    bottom: 7px;
-    right: 7px;
-}
-
-/* Voyant REC clignotant */
-
-.re-rp-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--re-rec, #ef4444);
-    box-shadow: 0 0 8px var(--re-rec, #ef4444);
-    animation: re-blink 1.4s infinite;
-}
-
-/* Crédit */
-
-.re-rp-ftbar .re-rp-credit {
-    color: var(--re-credit, #22c55e) !important;
-    font-weight: bold;
-}
-/* =========================================
-   GÉNÉRATION AUTOMATIQUE DES COULEURS
+   S.T.A.R.S. — FICHE RP
    ========================================= */
 
 .re-rp-w {
     --re-couleur: #22c55e;
+    --re-rythme: 2.4s;
+
+    /* Sélection du cardiogramme */
+
+    --re-fine: block;
+    --re-caution: none;
+    --re-warning: none;
+    --re-danger: none;
+    --re-dead: none;
+
+    /* Palette automatique */
 
     --re-fond: color-mix(in srgb, var(--re-couleur) 3%, #060606);
     --re-texte-base: color-mix(in srgb, var(--re-couleur) 6%, #dddddd);
@@ -145,60 +70,78 @@
     --re-crt: rgba(0,0,0,.25);
     --re-ombre-externe: rgba(0,0,0,.92);
     --re-ombre-interne: rgba(0,0,0,.95);
-}
-/* =========================================
-   CARDIOGRAMME — ÉTATS DE SANTÉ
-   ========================================= */
 
-.re-rp-ekg {
-    display: none;
-    stroke-dasharray: 340;
-}
+    /* Structure principale */
 
-/* FINE — Bonne santé */
-
-.re-rp-w[data-status="fine"] .re-ekg-fine,
-.re-rp-w:not([data-status]) .re-ekg-fine {
-    display: block;
-    animation: re-ekg 2.4s linear infinite;
-}
-
-/* CAUTION — Blessures légères */
-
-.re-rp-w[data-status="caution"] .re-ekg-caution {
-    display: block;
-    animation: re-ekg 1.6s linear infinite;
-}
-
-/* CAUTION — Blessures importantes */
-
-.re-rp-w[data-status="warning"] .re-ekg-warning {
-    display: block;
-    animation: re-ekg 2.1s linear infinite;
-}
-
-/* DANGER — État critique */
-
-.re-rp-w[data-status="danger"] .re-ekg-danger {
-    display: block;
-    animation: re-ekg 4.5s linear infinite;
-}
-
-/* DEAD — Décès */
-
-.re-rp-w[data-status="dead"] .re-ekg-dead {
-    display: block;
-    animation: none;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-}
-/* =========================================
-   CORRECTIF — VIS DÉCORATIVES
-   ========================================= */
-
-.re-rp-w {
+    width: 520px;
+    margin: 36px auto;
+    font-family: 'Courier New', Courier, monospace;
+    background: var(--re-fond);
+    color: var(--re-texte-base);
+    border: none;
+    box-shadow:
+        0 24px 65px var(--re-ombre-externe),
+        inset 0 0 80px var(--re-ombre-interne);
     position: relative !important;
+    overflow: hidden;
+    line-height: normal;
 }
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes re-ekg {
+    0% {
+        stroke-dashoffset: 340;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes re-blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: .15;
+    }
+}
+
+@keyframes re-gl {
+    0%, 94%, 100% {
+        transform: translate(0);
+    }
+    95% {
+        transform: translate(-2px, 1px);
+    }
+    96% {
+        transform: translate(2px, -1px);
+    }
+}
+
+/* =========================================
+   EFFET CRT
+   ========================================= */
+
+.re-rp-crt {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        var(--re-crt) 0px,
+        var(--re-crt) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* =========================================
+   VIS DÉCORATIVES
+   ========================================= */
 
 .re-rp-w .re-rp-scr {
     position: absolute !important;
@@ -212,7 +155,286 @@
     z-index: 40 !important;
 }
 
-/* Couleur du crédit */
+/* =========================================
+   HEADER
+   ========================================= */
+
+.re-rp-hd {
+    background: linear-gradient(
+        180deg,
+        var(--re-header-haut),
+        var(--re-header-bas)
+    );
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--re-header-bordure);
+}
+
+.re-rp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    color: var(--re-header-texte);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.re-rp-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--re-rec);
+    font-weight: bold;
+}
+
+.re-rp-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--re-rec);
+    box-shadow: 0 0 8px var(--re-rec);
+    animation: re-blink 1.4s infinite;
+}
+
+.re-rp-loc {
+    border: 1px solid var(--re-loc-bordure);
+    color: var(--re-loc-texte);
+    padding: 2px 7px;
+    font-size: 7.5px;
+}
+
+/* =========================================
+   IDENTITÉ DU PERSONNAGE
+   ========================================= */
+
+.re-rp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.re-rp-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.re-rp-av {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid var(--re-avatar-bordure);
+    padding: 2px;
+    background: var(--re-avatar-fond);
+    box-shadow: 0 0 12px var(--re-avatar-lueur);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.re-rp-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.re-rp-nm {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--re-nom);
+    animation: re-gl 8s infinite;
+}
+
+.re-rp-ft {
+    font-size: 9.5px;
+    color: var(--re-feat);
+    margin-top: 3px;
+}
+
+.re-rp-ft span {
+    color: var(--re-partenaire);
+    font-weight: bold;
+}
+
+/* =========================================
+   CARDIOGRAMME
+   ========================================= */
+
+.re-rp-ecg {
+    width: 115px;
+    background: var(--re-ecg-fond);
+    border: 1px solid var(--re-ecg-bordure);
+    padding: 5px 8px;
+    box-shadow: inset 0 0 12px var(--re-ecg-lueur);
+    flex-shrink: 0;
+}
+
+.re-rp-ecgl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--re-ecg-texte);
+    margin-bottom: 2px;
+}
+
+.re-rp-ecg svg {
+    width: 100%;
+    height: 18px;
+    display: block;
+    overflow: hidden;
+}
+
+/* Apparence commune à tous les tracés */
+
+.re-rp-ecg svg polyline {
+    fill: none !important;
+    stroke: var(--re-ecg-ligne) !important;
+    stroke-width: 2;
+    stroke-dasharray: 340;
+    filter: drop-shadow(0 0 4px var(--re-ecg-ligne));
+    animation: re-ekg var(--re-rythme) linear infinite;
+    display: none !important;
+}
+
+/* Affichage exclusif du tracé sélectionné */
+
+.re-rp-ecg svg .re-ekg-fine {
+    display: var(--re-fine) !important;
+}
+
+.re-rp-ecg svg .re-ekg-caution {
+    display: var(--re-caution) !important;
+}
+
+.re-rp-ecg svg .re-ekg-warning {
+    display: var(--re-warning) !important;
+}
+
+.re-rp-ecg svg .re-ekg-danger {
+    display: var(--re-danger) !important;
+}
+
+.re-rp-ecg svg .re-ekg-dead {
+    display: var(--re-dead) !important;
+    animation: none !important;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+}
+
+/* =========================================
+   TITRE DU RP
+   ========================================= */
+
+.re-rp-qt {
+    background: var(--re-titre-fond);
+    border-bottom: 1px solid var(--re-titre-bordure);
+    padding: 9px 24px;
+    font-size: 10.5px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--re-titre-texte);
+    text-align: center;
+}
+
+/* =========================================
+   TEXTE DU RP
+   ========================================= */
+
+.re-rp-txt {
+    padding: 24px 28px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.72;
+    color: var(--re-rp-texte);
+    text-align: justify;
+    position: relative;
+    z-index: 35;
+}
+
+.re-rp-txt strong,
+.re-rp-txt b {
+    color: var(--re-rp-gras);
+}
+
+.re-rp-txt em,
+.re-rp-txt i {
+    color: var(--re-rp-italique);
+}
+
+/* =========================================
+   NOTES HRP
+   ========================================= */
+
+.re-rp-hrp {
+    padding: 0 24px 16px;
+    position: relative;
+    z-index: 35;
+}
+
+.re-rp-hrp details {
+    background: var(--re-hrp-fond);
+    border: 1px solid var(--re-hrp-bordure);
+}
+
+.re-rp-hrp summary {
+    padding: 6px 12px;
+    font-size: 8.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--re-hrp-titre);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.re-rp-hrp summary::-webkit-details-marker {
+    display: none;
+}
+
+.re-rp-hrp summary:hover {
+    color: var(--re-hrp-survol-texte);
+    background: var(--re-hrp-survol-fond);
+}
+
+.re-rp-hrp-in {
+    padding: 9px 12px;
+    border-top: 1px solid var(--re-hrp-separation);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--re-hrp-texte);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.re-rp-ftbar {
+    background: var(--re-footer-fond);
+    border-top: 1px solid var(--re-footer-bordure);
+    padding: 9px 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--re-footer-texte);
+}
 
 .re-rp-w .re-rp-ftbar .re-rp-credit {
     color: var(--re-credit) !important;
