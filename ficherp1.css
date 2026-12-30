@@ -244,33 +244,45 @@
 .re-rp-w .re-rp-scr {
     position: absolute !important;
     display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     width: 7px !important;
     height: 7px !important;
     border-radius: 50% !important;
-    background: var(--re-vis-fond);
-    border: 1px solid var(--re-vis-bordure);
-    pointer-events: none;
+    background: var(--re-vis-fond, #1e2623) !important;
+    border: 1px solid var(--re-vis-bordure, #485751) !important;
+    pointer-events: none !important;
     z-index: 40 !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.re-rp-scr-tl {
-    top: 7px;
-    left: 7px;
+.re-rp-w .re-rp-scr-tl {
+    top: 7px !important;
+    left: 7px !important;
+    right: auto !important;
+    bottom: auto !important;
 }
 
-.re-rp-scr-tr {
-    top: 7px;
-    right: 7px;
+.re-rp-w .re-rp-scr-tr {
+    top: 7px !important;
+    right: 7px !important;
+    left: auto !important;
+    bottom: auto !important;
 }
 
-.re-rp-scr-bl {
-    bottom: 7px;
-    left: 7px;
+.re-rp-w .re-rp-scr-bl {
+    bottom: 7px !important;
+    left: 7px !important;
+    top: auto !important;
+    right: auto !important;
 }
 
-.re-rp-scr-br {
-    bottom: 7px;
-    right: 7px;
+.re-rp-w .re-rp-scr-br {
+    bottom: 7px !important;
+    right: 7px !important;
+    top: auto !important;
+    left: auto !important;
 }
 
 
