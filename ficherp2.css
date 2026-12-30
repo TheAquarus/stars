@@ -1,0 +1,505 @@
+/* =========================================
+   S.T.A.R.S. — FICHE RP
+   ========================================= */
+
+/* =========================================
+   ÉTATS DE SANTÉ ET COULEURS
+   ========================================= */
+
+.re-rp-w {
+    --re-couleur: #22c55e;
+    --re-statut: "FINE";
+    --re-rythme: 2.4s;
+}
+
+.re-rp-w.re-rp-fine {
+    --re-couleur: #22c55e;
+    --re-statut: "FINE";
+    --re-rythme: 2.4s;
+}
+
+.re-rp-w.re-rp-caution1 {
+    --re-couleur: #eab308;
+    --re-statut: "CAUTION";
+    --re-rythme: 1.6s;
+}
+
+.re-rp-w.re-rp-caution2 {
+    --re-couleur: #f97316;
+    --re-statut: "CAUTION";
+    --re-rythme: 2.1s;
+}
+
+.re-rp-w.re-rp-danger {
+    --re-couleur: #ef4444;
+    --re-statut: "DANGER";
+    --re-rythme: 4.5s;
+}
+
+.re-rp-w.re-rp-dead {
+    --re-couleur: #777777;
+    --re-statut: "DEAD";
+    --re-rythme: 0s;
+}
+
+/* =========================================
+   PALETTE AUTOMATIQUE
+   ========================================= */
+
+.re-rp-w {
+    --re-fond: color-mix(in srgb, var(--re-couleur) 3%, #060606);
+    --re-texte-base: color-mix(in srgb, var(--re-couleur) 6%, #dddddd);
+
+    --re-header-haut: color-mix(in srgb, var(--re-couleur) 6%, #111111);
+    --re-header-bas: color-mix(in srgb, var(--re-couleur) 3%, #080808);
+    --re-header-bordure: color-mix(in srgb, var(--re-couleur) 12%, #222222);
+    --re-header-texte: color-mix(in srgb, var(--re-couleur) 12%, #808080);
+
+    --re-rec: #ef4444;
+
+    --re-loc-texte: color-mix(in srgb, var(--re-couleur) 10%, #aaaaaa);
+    --re-loc-bordure: color-mix(in srgb, var(--re-couleur) 15%, #333333);
+
+    --re-avatar-fond: color-mix(in srgb, var(--re-couleur) 3%, #030303);
+    --re-avatar-bordure: var(--re-couleur);
+    --re-avatar-lueur: color-mix(in srgb, var(--re-couleur) 25%, transparent);
+
+    --re-nom: #f1f5f9;
+    --re-feat: color-mix(in srgb, var(--re-couleur) 10%, #999999);
+    --re-partenaire: var(--re-couleur);
+
+    --re-ecg-fond: color-mix(in srgb, var(--re-couleur) 3%, #030303);
+    --re-ecg-bordure: color-mix(in srgb, var(--re-couleur) 15%, #222222);
+    --re-ecg-texte: var(--re-couleur);
+    --re-ecg-ligne: var(--re-couleur);
+    --re-ecg-lueur: color-mix(in srgb, var(--re-couleur) 20%, transparent);
+
+    --re-titre-fond: color-mix(in srgb, var(--re-couleur) 4%, #0c0c0c);
+    --re-titre-bordure: color-mix(in srgb, var(--re-couleur) 10%, #1e1e1e);
+    --re-titre-texte: color-mix(in srgb, var(--re-couleur) 55%, #ffffff);
+
+    --re-rp-texte: color-mix(in srgb, var(--re-couleur) 5%, #dddddd);
+    --re-rp-gras: color-mix(in srgb, var(--re-couleur) 55%, #ffffff);
+    --re-rp-italique: color-mix(in srgb, var(--re-couleur) 35%, #ffffff);
+
+    --re-hrp-fond: color-mix(in srgb, var(--re-couleur) 4%, #0c0c0c);
+    --re-hrp-bordure: color-mix(in srgb, var(--re-couleur) 10%, #222222);
+    --re-hrp-titre: color-mix(in srgb, var(--re-couleur) 12%, #808080);
+    --re-hrp-survol-fond: color-mix(in srgb, var(--re-couleur) 6%, #111111);
+    --re-hrp-survol-texte: #ffffff;
+    --re-hrp-separation: color-mix(in srgb, var(--re-couleur) 10%, #1c1c1c);
+    --re-hrp-texte: color-mix(in srgb, var(--re-couleur) 10%, #aaaaaa);
+
+    --re-footer-fond: color-mix(in srgb, var(--re-couleur) 3%, #0a0a0a);
+    --re-footer-bordure: color-mix(in srgb, var(--re-couleur) 12%, #222222);
+    --re-footer-texte: color-mix(in srgb, var(--re-couleur) 12%, #555555);
+    --re-credit: var(--re-couleur);
+
+    --re-vis-fond: color-mix(in srgb, var(--re-couleur) 8%, #1e1e1e);
+    --re-vis-bordure: color-mix(in srgb, var(--re-couleur) 12%, #484848);
+
+    --re-crt: rgba(0,0,0,.25);
+    --re-ombre-externe: rgba(0,0,0,.92);
+    --re-ombre-interne: rgba(0,0,0,.95);
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes re-ekg {
+    0% {
+        stroke-dashoffset: 340;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes re-blink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: .15;
+    }
+}
+
+@keyframes re-gl {
+    0%, 94%, 100% {
+        transform: translate(0);
+    }
+    95% {
+        transform: translate(-2px, 1px);
+    }
+    96% {
+        transform: translate(2px, -1px);
+    }
+}
+
+/* =========================================
+   CONTENEUR PRINCIPAL
+   ========================================= */
+
+.re-rp-w {
+    position: relative !important;
+    isolation: isolate;
+    width: 520px;
+    max-width: 100%;
+    margin: 36px auto;
+    font-family: 'Courier New', Courier, monospace;
+    background: var(--re-fond);
+    color: var(--re-texte-base);
+    border: none;
+    box-shadow:
+        0 24px 65px var(--re-ombre-externe),
+        inset 0 0 80px var(--re-ombre-interne);
+    overflow: hidden;
+    line-height: normal;
+}
+
+/* =========================================
+   STRIES CRT
+   ========================================= */
+
+.re-rp-w .re-rp-crt {
+    position: absolute !important;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        var(--re-crt) 0px,
+        var(--re-crt) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* =========================================
+   QUATRE VIS DÉCORATIVES
+   ========================================= */
+
+.re-rp-w .re-rp-scr {
+    position: absolute !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 7px !important;
+    height: 7px !important;
+    box-sizing: content-box;
+    border-radius: 50% !important;
+    background: var(--re-vis-fond);
+    border: 1px solid var(--re-vis-bordure);
+    pointer-events: none;
+    z-index: 40 !important;
+}
+
+/* =========================================
+   EN-TÊTE
+   ========================================= */
+
+.re-rp-hd {
+    background: linear-gradient(
+        180deg,
+        var(--re-header-haut) 0%,
+        var(--re-header-bas) 100%
+    );
+    padding: 16px 24px;
+    border-bottom: 2px solid var(--re-header-bordure);
+}
+
+.re-rp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5px;
+    letter-spacing: 2px;
+    color: var(--re-header-texte);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.re-rp-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--re-rec);
+    font-weight: bold;
+}
+
+.re-rp-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--re-rec);
+    box-shadow: 0 0 8px var(--re-rec);
+    animation: re-blink 1.4s infinite;
+}
+
+.re-rp-loc {
+    border: 1px solid var(--re-loc-bordure);
+    color: var(--re-loc-texte);
+    padding: 2px 7px;
+    font-size: 7.5px;
+}
+
+.re-rp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.re-rp-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================================
+   AVATAR
+   ========================================= */
+
+.re-rp-av {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid var(--re-avatar-bordure);
+    padding: 2px;
+    background: var(--re-avatar-fond);
+    box-shadow: 0 0 12px var(--re-avatar-lueur);
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.re-rp-av img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* =========================================
+   NOM ET PARTENAIRE
+   ========================================= */
+
+.re-rp-nm {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--re-nom);
+    animation: re-gl 8s infinite;
+}
+
+.re-rp-ft {
+    font-size: 9.5px;
+    color: var(--re-feat);
+    margin-top: 3px;
+}
+
+.re-rp-ft span,
+.re-rp-ft a {
+    color: var(--re-partenaire) !important;
+    font-weight: bold;
+}
+
+/* =========================================
+   CARDIOGRAMME
+   ========================================= */
+
+.re-rp-ecg {
+    width: 115px;
+    background: var(--re-ecg-fond);
+    border: 1px solid var(--re-ecg-bordure);
+    padding: 5px 8px;
+    box-shadow: inset 0 0 12px var(--re-ecg-lueur);
+    flex-shrink: 0;
+}
+
+.re-rp-ecgl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--re-ecg-texte);
+    margin-bottom: 2px;
+}
+
+.re-rp-status::after {
+    content: var(--re-statut, "FINE") !important;
+    display: inline !important;
+    color: var(--re-ecg-texte);
+}
+
+.re-rp-ecg svg {
+    display: block;
+    width: 100%;
+    height: 18px;
+    overflow: visible;
+}
+
+.re-rp-w .re-rp-ekg {
+    display: block !important;
+    fill: none;
+    stroke: var(--re-ecg-ligne) !important;
+    stroke-width: 2;
+    stroke-dasharray: 340;
+    stroke-dashoffset: 0;
+    animation: re-ekg var(--re-rythme) linear infinite;
+    filter: drop-shadow(0 0 4px var(--re-ecg-ligne));
+}
+
+/* FINE — Rythme normal */
+
+.re-rp-w .re-rp-ekg,
+.re-rp-w.re-rp-fine .re-rp-ekg {
+    d: path("M0 12 H30 L38 12 L43 3 L49 21 L55 1 L61 18 L67 12 H98 L105 12 L110 4 L116 20 L122 2 L128 17 L134 12 H140");
+}
+
+/* CAUTION 1 — Rythme accéléré */
+
+.re-rp-w.re-rp-caution1 .re-rp-ekg {
+    d: path("M0 12 H8 L12 4 L16 20 L20 1 L24 18 L28 12 H40 L44 4 L48 20 L52 1 L56 18 L60 12 H72 L76 4 L80 20 L84 1 L88 18 L92 12 H104 L108 4 L112 20 L116 1 L120 18 L124 12 H140");
+}
+
+/* CAUTION 2 — Rythme irrégulier */
+
+.re-rp-w.re-rp-caution2 .re-rp-ekg {
+    d: path("M0 12 H12 L17 3 L22 21 L27 5 L32 18 L37 12 H65 L70 8 L75 17 L80 5 L85 19 L90 12 H98 L103 3 L108 21 L113 1 L118 18 L123 12 H140");
+}
+
+/* DANGER — Rythme faible */
+
+.re-rp-w.re-rp-danger .re-rp-ekg {
+    d: path("M0 12 H35 L40 10 L45 15 L50 7 L55 17 L60 12 H108 L113 10 L118 15 L123 8 L128 16 L133 12 H140");
+}
+
+/* DEAD — Ligne plate */
+
+.re-rp-w.re-rp-dead .re-rp-ekg {
+    d: path("M0 12 H140");
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+}
+
+/* =========================================
+   TITRE DU RP
+   ========================================= */
+
+.re-rp-qt {
+    background: var(--re-titre-fond);
+    border-bottom: 1px solid var(--re-titre-bordure);
+    padding: 9px 24px;
+    font-size: 10.5px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--re-titre-texte);
+    text-align: center;
+}
+
+/* =========================================
+   TEXTE DU RP
+   ========================================= */
+
+.re-rp-txt {
+    padding: 24px 28px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.72;
+    color: var(--re-rp-texte);
+    text-align: justify;
+    position: relative;
+    z-index: 35;
+}
+
+.re-rp-txt strong,
+.re-rp-txt b {
+    color: var(--re-rp-gras);
+}
+
+.re-rp-txt em,
+.re-rp-txt i {
+    color: var(--re-rp-italique);
+}
+
+/* =========================================
+   NOTES HRP
+   ========================================= */
+
+.re-rp-hrp {
+    padding: 0 24px 16px;
+    position: relative;
+    z-index: 35;
+}
+
+.re-rp-hrp details {
+    background: var(--re-hrp-fond);
+    border: 1px solid var(--re-hrp-bordure);
+}
+
+.re-rp-hrp summary {
+    padding: 6px 12px;
+    font-size: 8.5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--re-hrp-titre);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+.re-rp-hrp summary::-webkit-details-marker {
+    display: none;
+}
+
+.re-rp-hrp summary::marker {
+    content: "";
+}
+
+.re-rp-hrp summary:hover {
+    color: var(--re-hrp-survol-texte);
+    background: var(--re-hrp-survol-fond);
+}
+
+.re-rp-hrp-in {
+    padding: 9px 12px;
+    border-top: 1px solid var(--re-hrp-separation);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--re-hrp-texte);
+}
+
+/* =========================================
+   PIED DE FICHE
+   ========================================= */
+
+.re-rp-ftbar {
+    background: var(--re-footer-fond);
+    border-top: 1px solid var(--re-footer-bordure);
+    padding: 9px 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--re-footer-texte);
+}
+
+.re-rp-w .re-rp-ftbar .re-rp-credit {
+    color: var(--re-credit) !important;
+    font-weight: bold !important;
+}
